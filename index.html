@@ -4,7 +4,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>The Chaos Zone</title>
+<title>The Internet Chaos Zone 🤡</title>
 
 <style>
 * {
@@ -13,180 +13,311 @@
 
 body {
     margin: 0;
-    font-family: 'Comic Sans MS', cursive, sans-serif;
-    background: linear-gradient(120deg, #ff00cc, #ffee00, #00e5ff, #aaff00);
+    font-family: "Trebuchet MS", sans-serif;
+    color: #171329;
+    background: linear-gradient(135deg,
+        #ff75b5, #ffd85c, #75eaff, #b7ff78);
     background-size: 400% 400%;
-    animation: colors 8s infinite alternate;
-    color: #222;
-    text-align: center;
+    animation: gradient 10s ease infinite;
 }
 
-@keyframes colors {
+@keyframes gradient {
     0% { background-position: 0% 50%; }
-    100% { background-position: 100% 50%; }
-}
-
-header {
-    background: #ff4d6d;
-    padding: 25px;
-    border-bottom: 6px dashed black;
-}
-
-h1 {
-    font-size: 55px;
-    color: yellow;
-    text-shadow: 4px 4px black;
-    transform: rotate(-2deg);
-}
-
-.subtitle {
-    font-size: 20px;
-    font-weight: bold;
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
 }
 
 .container {
-    max-width: 900px;
-    margin: 40px auto;
-    padding: 20px;
+    max-width: 1050px;
+    width: 92%;
+    margin: auto;
+    padding: 30px 0 60px;
+}
+
+nav {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 15px;
+}
+
+.logo {
+    background: white;
+    border: 3px solid black;
+    padding: 12px 18px;
+    border-radius: 15px;
+    font-weight: 1000;
+    box-shadow: 5px 5px black;
+    transform: rotate(-2deg);
+}
+
+.badge {
+    background: #b7ff6a;
+    border: 3px solid black;
+    border-radius: 30px;
+    padding: 10px 18px;
+    font-weight: bold;
+}
+
+.hero {
+    text-align: center;
+    padding: 75px 10px 40px;
+}
+
+.hero h1 {
+    font-size: clamp(3rem, 10vw, 6.5rem);
+    line-height: .9;
+    margin: 0;
+    letter-spacing: -4px;
+    text-shadow: 5px 5px white;
+}
+
+.hero h1 span {
+    color: white;
+    -webkit-text-stroke: 2px black;
+    text-shadow: 5px 5px black;
+}
+
+.hero p {
+    display: inline-block;
+    background: white;
+    border: 3px solid black;
+    border-radius: 18px;
+    padding: 15px 20px;
+    font-weight: bold;
+    font-size: 18px;
+    box-shadow: 5px 5px black;
+    transform: rotate(1deg);
+}
+
+.grid {
+    display: grid;
+    grid-template-columns:
+        repeat(auto-fit, minmax(220px, 1fr));
+    gap: 20px;
 }
 
 .card {
-    background: #fff;
+    background: white;
+    border: 3px solid black;
+    border-radius: 22px;
     padding: 25px;
-    margin: 25px 0;
-    border: 5px solid black;
-    border-radius: 25px;
-    box-shadow: 10px 10px 0 black;
-    transform: rotate(-1deg);
+    box-shadow: 7px 7px black;
+    transition: .25s;
 }
 
-.card:nth-child(even) {
-    transform: rotate(1deg);
-    background: #baffc9;
+.card:hover {
+    transform: translateY(-8px) rotate(-2deg);
+}
+
+.card .emoji {
+    font-size: 45px;
 }
 
 .card h2 {
-    font-size: 30px;
+    font-size: 24px;
+    margin: 10px 0;
 }
 
-button {
-    background: #ff00cc;
-    border: 4px solid black;
-    padding: 15px 30px;
-    font-size: 18px;
-    font-weight: bold;
-    cursor: pointer;
-    border-radius: 15px;
-    box-shadow: 5px 5px black;
-}
-
-button:hover {
-    background: yellow;
-    transform: scale(1.1);
+.card p {
+    line-height: 1.6;
 }
 
 .secret {
-    background: yellow;
+    background: #ffe45e;
+    border: 4px dashed black;
+    border-radius: 25px;
     padding: 30px;
-    border: 5px dashed black;
-    border-radius: 20px;
     margin-top: 40px;
+    box-shadow: 7px 7px black;
+    text-align: center;
 }
 
-code {
-    display: block;
-    background: black;
-    color: lime;
-    padding: 20px;
-    margin: 20px 0;
-    overflow-wrap: anywhere;
+.secret h2 {
+    font-size: 30px;
 }
 
-#result {
-    font-size: 20px;
+.secret p {
+    font-size: 17px;
     font-weight: bold;
-    margin-top: 20px;
+}
+
+.secret code {
+    display: block;
+    background: #171329;
+    color: #b7ff78;
+    padding: 20px;
+    border-radius: 12px;
+    font-size: 17px;
+    overflow-wrap: anywhere;
+    margin: 20px 0;
+    user-select: all;
+}
+
+.secret .hint {
+    font-size: 14px;
+    font-weight: normal;
+    color: #514500;
 }
 
 footer {
-    background: black;
-    color: white;
-    padding: 25px;
-    margin-top: 50px;
+    background: white;
+    border: 3px solid black;
+    border-radius: 18px;
+    padding: 20px;
+    text-align: center;
+    margin-top: 40px;
+    box-shadow: 5px 5px black;
+    font-weight: bold;
+}
+
+.floating {
+    position: fixed;
+    font-size: 35px;
+    z-index: -1;
+    animation: float 4s ease-in-out infinite;
+}
+
+.f1 { top: 25%; left: 3%; }
+.f2 { top: 65%; right: 4%; animation-delay: 1s; }
+.f3 { top: 10%; right: 12%; animation-delay: 2s; }
+
+@keyframes float {
+    50% {
+        transform: translateY(-20px) rotate(20deg);
+    }
+}
+
+@media(max-width: 550px) {
+    .hero {
+        padding-top: 50px;
+    }
+
+    .hero h1 {
+        letter-spacing: -2px;
+    }
+
+    .secret {
+        padding: 20px;
+    }
 }
 </style>
 </head>
 
 <body>
 
-<header>
-    <h1>WELCOME TO CHAOS 🤡</h1>
-    <p class="subtitle">
-        The most unnecessary website on the internet.
-    </p>
-</header>
+<div class="floating f1">🦆</div>
+<div class="floating f2">🍌</div>
+<div class="floating f3">🛸</div>
 
 <div class="container">
 
+<nav>
+    <div class="logo">✦ THE INTERNET ZONE ✦</div>
+    <div class="badge">100% certified nonsense</div>
+</nav>
+
+<section class="hero">
+    <h1>
+        WELCOME TO<br>
+        <span>THE CHAOS</span>
+    </h1>
+
+    <p>
+        A website with absolutely no qualifications,
+        but an unreasonable amount of confidence.
+    </p>
+</section>
+
+<section class="grid">
+
     <div class="card">
-        <h2>🧠 BIG BRAIN DEPARTMENT</h2>
+        <div class="emoji">🧠</div>
+        <h2>BIG BRAIN CORNER</h2>
         <p>
-            We have 3 brain cells working together.
-            Unfortunately, they're all on vacation.
+            Thinking so hard that the loading spinner
+            filed a complaint.
         </p>
     </div>
 
     <div class="card">
-        <h2>🐸 FROG SOCIETY</h2>
+        <div class="emoji">🐸</div>
+        <h2>FROG DEPARTMENT</h2>
         <p>
-            Ribbit ribbit. We don't know what we're doing either.
+            Our frogs are unpaid interns.
+            They are doing their best.
         </p>
     </div>
 
     <div class="card">
-        <h2>🚀 NASA APPLICATION</h2>
+        <div class="emoji">🚀</div>
+        <h2>SPACE PROGRAM</h2>
         <p>
-            Our mission is to reach the moon.
-            Our budget is 14 rupees.
+            We tried to reach the moon.
+            We accidentally opened 37 browser tabs.
         </p>
     </div>
 
-    <div class="secret">
-        <h2>🕵️ SECRET MESSAGE DETECTED</h2>
-
-        <p>Something suspicious is hiding below:</p>
-
-        <code id="encoded">
-aHR0cHM6Ly94LmNvbS9TcDFyaXRGeXJl
-        </code>
-
-        <button onclick="decodeMessage()">
-            DECODE THE SECRET 🔓
-        </button>
-
-        <div id="result"></div>
+    <div class="card">
+        <div class="emoji">🍕</div>
+        <h2>PIZZA RESEARCH</h2>
+        <p>
+            Our scientists have confirmed that
+            pizza is better than no pizza.
+        </p>
     </div>
 
-</div>
+    <div class="card">
+        <div class="emoji">🦆</div>
+        <h2>DUCK INTELLIGENCE</h2>
+        <p>
+            The ducks know something.
+            They refuse to cooperate with authorities.
+        </p>
+    </div>
+
+    <div class="card">
+        <div class="emoji">💀</div>
+        <h2>PRODUCTIVITY CENTER</h2>
+        <p>
+            We spent 6 hours building this section
+            instead of doing actual work.
+        </p>
+    </div>
+
+</section>
+
+<section class="secret">
+
+    <h2>🕵️ A VERY SECRET THING</h2>
+
+    <p>
+        An unidentified message has been discovered.
+    </p>
+
+    <p>
+        It might be important. It might be nonsense.
+        Who knows?
+    </p>
+
+    <code>aHR0cHM6Ly94LmNvbS9TcDFyaXRGeXJl</code>
+
+    <p class="hint">
+        No hints. No spoilers. No shortcuts.
+        Good luck, detective. 😈
+    </p>
+
+</section>
 
 <footer>
-    <h3>Made with 0 intelligence and 100% confidence.</h3>
+    Made with 3 brain cells, 2 snacks,
+    and questionable decisions. 💖
+    <br><br>
     © 2026 Chaos Corporation
 </footer>
 
-<script>
-function decodeMessage() {
-    const encoded = document.getElementById("encoded")
-        .textContent.trim();
-
-    const decoded = atob(encoded);
-
-    document.getElementById("result").innerHTML =
-        `SECRET REVEALED 🎉<br>
-        <a href="${decoded}" target="_blank"
-        rel="noopener noreferrer">${decoded}</a>`;
-}
-</script>
+</div>
 
 </body>
 </html>
